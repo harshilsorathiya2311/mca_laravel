@@ -11,42 +11,58 @@
 </head>
 <body>
 
-    @include('include.header')
+@include('include.header')
 
-    <div class="container mt-3">
-        <h2>Manage Student Record</h2>
+<div class="container mt-5">
 
-        <a href="{{ route('add') }}" class="btn btn-primary" style="float:right;">Add Student</a>
-
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Address</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @foreach($students as $student)
-                <tr>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->phone }}</td>
-                    <td>{{ $student->address }}</td>
-
-                    <td>
-                        <a href="{{ route('edit', $student->id) }}" class="btn btn-danger">Edit</a>
-
-                        <a href="{{ route('delete', $student->id) }}" class="btn btn-warning">Delete</a>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Student Records</h2>
+        <a href="{{ route('add') }}" class="btn btn-primary">Add Student</a>
     </div>
 
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>No.</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($students as $student)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $student->name }}</td>
+                        <td>{{ $student->email }}</td>
+                        <td>{{ $student->phone }}</td>
+                        <td>{{ $student->address }}</td>
+                        <td>
+                            <a href="{{ route('edit', $student->id) }}" class="btn btn-sm btn-success">Edit</a>
+
+                            <a href="{{ route('delete', $student->id) }}" class="btn btn-sm btn-danger"
+                            onclick="return confirm('Are you sure you want to delete this student?')">Delete</a>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="6">No Student Records Found</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Add Record</title>
+    <title>Add Student Record</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -11,42 +11,58 @@
 </head>
 <body>
 
-    @include('include.header')
+@include('include.header')
 
-    <div class="container mt-5">
-        <h3>student form</h3>
+<div class="container mt-5 mb-5">
 
-        <form action="{{ route('store') }}" method="POST">
-            @csrf
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Add Student Record</h3>
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Name:</label>
-                <input type="text" name="name" class="form-control" placeholder="Enter name" required>
-            </div>
+        <div class="card-body">
 
-            <div class="mb-3">
-                <label class="form-label">Email:</label>
-                <input type="email" name="email" class="form-control" placeholder="Enter email" required>
-            </div>
+            <form action="{{ route('store') }}" method="POST">
+                @csrf
 
-            <div class="mb-3">
-                <label class="form-label">Phone No:</label>
-                <input type="phone no" name="phone" class="form-control" placeholder="Enter phone number" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter student name" required>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Password:</label>
-                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter email address" required>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label">Address:</label>
-                <input type="text" name="address" class="form-control" placeholder="Enter address">
-            </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="Enter phone number" required>
+                </div>
 
-            <button type="submit" id="submit" class="btn btn-primary">Submit</button>
-        </form>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="3" placeholder="Enter address"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a href="{{ route('add') }}" class="btn btn-secondary">Reset</a>
+
+            </form>
+
+        </div>
     </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center p-3 mt-5">
+    © 2026 MCA Student Portal | All Rights Reserved
+</footer>
 
 </body>
 </html>
